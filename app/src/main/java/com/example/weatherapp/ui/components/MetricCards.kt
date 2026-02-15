@@ -31,7 +31,7 @@ fun DashboardConditions(humidity: Int, windSpeed: Int) {
         SmallMetricCard(
             title = "WIND",
             value = "$windSpeed",
-            subtitle = "km/h"
+            subtitle = "m/s"
         )
     }
 }

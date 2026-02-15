@@ -8,10 +8,10 @@ data class WeatherDetails(
     val low: Int,
     val uvIndex: Double?,
     val humidity: Int?,
-    val dewPointF: Int?,
+    val dewPoint: Int?,
     val windSpeed: Int?,
     val windDir: String,
     val feelsLike: Int?,
-    val visibilityMi: Double?,
+    val visibility: Double?,
     val sevenDay: List<DailyForecast>
 )

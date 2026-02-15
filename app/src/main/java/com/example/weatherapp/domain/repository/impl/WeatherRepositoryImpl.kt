@@ -54,7 +54,6 @@ class WeatherRepositoryImpl @Inject constructor(private val api: OpenWeatherApi)
         val current = api.currentByCity(city)
         val coord = current.coord
 
-        // OneCall optional – wenn es fehlschlägt, füllen wir mit Fallbacks.
         val oneCall = runCatching { api.oneCall(coord.lat, coord.lon) }.getOrNull()
 
         val sevenDay = oneCall?.daily?.take(5)?.mapIndexed { idx, d ->
@@ -76,11 +75,11 @@ class WeatherRepositoryImpl @Inject constructor(private val api: OpenWeatherApi)
             low = current.main.tempMin.roundToInt(),
             uvIndex = oneCall?.current?.uvi,
             humidity = oneCall?.current?.feelsLike?.roundToInt(),
-            dewPointF = oneCall?.current?.dew_point?.roundToInt(),
+            dewPoint = oneCall?.current?.dew_point?.roundToInt(),
             windSpeed = current.wind.speed.roundToInt(),
             windDir = windDir,
             feelsLike = oneCall?.current?.feelsLike?.roundToInt(),
-            visibilityMi = ((oneCall?.current?.visibility ?: current.visibility
+            visibility = ((oneCall?.current?.visibility ?: current.visibility
             ?: 0) / 1069.34).takeIf { it > 0 },
             sevenDay = sevenDay
         )
